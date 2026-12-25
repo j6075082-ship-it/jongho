@@ -1446,4 +1446,37 @@ function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const raw
 window.__g={FS,evolve,wpPic,WP,shop,story,chap,ctap,CT:()=>CT,ST:()=>ST,actors,cut,CH,PRO,stage,bonus,pet:()=>pet,loot,items:()=>items,setAu,au1:()=>AU,au(){const a=ac.createAnalyser();a.fftSize=2048;mu.connect(a);return()=>{const d=new Float32Array(2048);a.getFloatTimeDomainData(d);let p=0;for(const x of d)p=Math.max(p,Math.abs(x));return p}},si:()=>sI,hero:()=>hero,look3(o,l){cam.clearViewOffset();const a=H.a,f=(q)=>new T.Vector3(H.x+q[0]*Math.cos(a)+q[2]*Math.sin(a),q[1],H.z-q[0]*Math.sin(a)+q[2]*Math.cos(a));cam.position.copy(f(o));cam.lookAt(f(l));ren.render(sc,cam)},awake,mins:()=>mins,wv:()=>wv,tick,draw,begin,go,act,inp,H:()=>H,B:()=>B,mode:()=>mode,save,shots:()=>shots,rings:()=>rings,pils:()=>pils,cl,cp,BO};
 menu();cp.set(7,2.5,2);qual();$('wait').hidden=true;window.__ok=1;requestAnimationFrame(frame);
 }
-</script></body></html>
+</script><!-- 원스토어 H5 Game SDK v1.2.0 연동 (게임 코드와 분리: SDK 미지원 환경에서도 정상 동작) -->
+<script type="module">
+  import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+  createSDK();
+</script>
+<script type="module">
+(function () {
+  'use strict';
+  const sdk = window.ONEstoreH5 || null;
+  function noSdk(why) { console.info('ONE store SDK off:', why); }
+  if (!sdk) { noSdk('sdk not loaded'); return; }
+  sdk.on('pause', function () {
+    try { window.__hold = true; } catch (e) {}
+  });
+  sdk.on('resume', function () {
+    try { window.__hold = false; } catch (e) {}
+  });
+  sdk.on('exit', function () {
+    try { if (window.__g && window.__g.save) localStorage.setItem('zb_save_chk', '1'); } catch (e) {}
+  });
+  try {
+    sdk.onBackPressed(function () { return false; });
+  } catch (e) {}
+  sdk.initializeAsync().then(function (info) {
+    if (info && info.err) { noSdk(info.err); return; }
+    try { sdk.setLoadingProgress(100); } catch (e) {}
+    return sdk.startGameAsync();
+  }).catch(function (e) {
+    console.error('ONE store SDK boot failed', e && e.reason, e && e.message);
+    noSdk(e && e.reason);
+  });
+})();
+</script>
+</body></html>
