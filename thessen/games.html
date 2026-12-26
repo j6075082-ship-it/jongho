@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>게임 쇼케이스 | 더쎈기획</title>
+  <meta name="description" content="더쎈기획이 원스토어에 정식 출시한 AI 웹게임 7종. 설치 없이 브라우저에서 바로 플레이하세요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="games">
+  <header id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>게임 쇼케이스</h1>
+      <p>원스토어 검증을 통과하고 정식 출시된 웹게임 7종입니다. 모든 게임은 전체이용가(IARC 3+)이며, 설치 없이 스마트폰과 PC에서 바로 실행됩니다.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="chip-group">
+          <button type="button" class="chip active" data-game-filter="all">전체</button>
+          <button type="button" class="chip" data-game-filter="액션">액션</button>
+          <button type="button" class="chip" data-game-filter="캐주얼">캐주얼</button>
+          <button type="button" class="chip" data-game-filter="보드">보드</button>
+        </div>
+        <div id="game-count" style="font-size:0.9rem;color:var(--ink-2);font-weight:700;">총 7종</div>
+      </div>
+      <div class="game-grid" id="games-grid"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data/site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
