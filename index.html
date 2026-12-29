@@ -1261,13 +1261,15 @@ function autoN(){clearInterval(auTm);const b=$('oc').children[0];if(!AU||mode!='
 function step(dt){if(mode=='menu')demo();
  {const on=AU&&mode=='fight',a=[inp.x,inp.z,inp.g],me1=a[0]||a[1]||a[2];if(on){autoP(dt);if(!me1){inp.x=ai.x;inp.z=ai.z;inp.g=ai.g}}heroStep(dt*HS*HV[save.h].sp*(CL[save.c].sp||1));if(on){inp.x=a[0];inp.z=a[1];inp.g=a[2]}}if(B.st!='dead')bossStep(dt);else{B.t+=dt;if(B.t<2.6&&Math.random()<.8)emit(B.x+rnd(-1.5,1.5),rnd(.4,3.4),B.z+rnd(-1.5,1.5),Math.random()<.5?'#ffb27a':'#8dffdd',3,1.3,-2.5,1.5)}fxStep(dt);itemStep(dt);fireStep(dt);if(mode=='fight')minStep(dt);
  if(endT>0&&(endT-=dt)<=0)H.st=='dead'&&B.st!='dead'?lose():win()}
+/* ---------- 전면 광고 게이트: 원스토어 H5 SDK가 없거나 광고를 못 띄우면 즉시 진행 ---------- */
+function adGate(fn){try{if(AU){fn();return}if(typeof window.__zbShowAd==='function'&&window.__zbShowAd(fn))return}catch(e){}fn()}
 /* ---------- 화면 전환 ---------- */
 function show(t,p,o){const bx=$('bx');bx.hidden=true;if(mode=='over'&&got.b){const b=got.b;got.b=null;bx.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${icB[b.k]}</svg><div><small>보너스 아이템</small><b>${b.n}</b><span>${b.d}</span></div>`;bx.hidden=false;bx.style.animation='none';bx.offsetWidth;bx.style.animation='';[880,1175,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.22,.14,'triangle'),350+i*110))}if(mode=='over'&&(got.s||got.g.length)){p+=` 얻은 아이템: ${[got.s?`강화석 ${got.s}개`:'',...got.g].filter(Boolean).join(', ')}. 상점에서 무기를 강화할 수 있어요.`;got={s:0,g:[]};keep()}if(mode=='over'&&gain){p+=` 이번 싸움에서 엽전 ${gain}냥을 벌었어요.`;gain=0;keep()}$('ot').textContent=t;$('op').textContent=p;$('oc').replaceChildren(...o.map(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{wake();f()};return b}));$('ov').hidden=false;$('oc').children[0].focus();autoN()}
 const toShop=()=>{menu();shop()};
-function lose(){mode='over';if(jr){const n=jr.i;coin(40*n+20);const bst=n>save.j;if(bst)save.j=n;jr=null;show('여정이 끝났다',`수호자 ${n}명을 이어서 물리쳤습니다.${bst?' 새 기록이에요!':` 최고 기록은 ${save.j}명입니다.`}`,[['처음부터 다시',journey],['상점에 가기',toShop],['처음 화면으로',menu]]);return}
- coin(15+Math.round((1-B.hp/B.mh)*45));show('다시 불을 붙인다',(save.d<2?'괜찮아요. 깎아 둔 보스 체력은 그대로 이어집니다. ':'너무 어려우면 처음 화면에서 편하게를 골라 보세요. ')+'보스 눈이 번쩍이면 곧 공격하니, 그때 구르거나 막으세요.',[[save.d<2?'이어서 도전':'다시 도전',()=>{const k=save.d<2?clamp(B.hp/B.mh,.08,1):1;begin(bi0,reach);go();B.hp=B.h2=B.mh*k}],['상점에 가기',toShop],['처음 화면으로',menu]])}
+function lose(){mode='over';if(jr){const n=jr.i;coin(40*n+20);const bst=n>save.j;if(bst)save.j=n;jr=null;show('여정이 끝났다',`수호자 ${n}명을 이어서 물리쳤습니다.${bst?' 새 기록이에요!':` 최고 기록은 ${save.j}명입니다.`}`,[['처음부터 다시',()=>adGate(journey)],['상점에 가기',toShop],['처음 화면으로',menu]]);return}
+ coin(15+Math.round((1-B.hp/B.mh)*45));show('다시 불을 붙인다',(save.d<2?'괜찮아요. 깎아 둔 보스 체력은 그대로 이어집니다. ':'너무 어려우면 처음 화면에서 편하게를 골라 보세요. ')+'보스 눈이 번쩍이면 곧 공격하니, 그때 구르거나 막으세요.',[[save.d<2?'이어서 도전':'다시 도전',()=>adGate(()=>{const k=save.d<2?clamp(B.hp/B.mh,.08,1):1;begin(bi0,reach);go();B.hp=B.h2=B.mh*k})],['상점에 가기',toShop],['처음 화면으로',menu]])}
 const journey=()=>{jr={i:0,hp:0,oil:0,gz:0};begin(0)};
-function win(){if(ST&&!ST.won)return after();mode='over';const nw=!save.k.includes(bi0);coin((170+bi0*22)*[1,1.4,2][save.d]*(nw?2:1));if(nw){save.k.push(bi0);keep();light()}const nx=()=>{if(ST)return chap(ST.i+1);if(jr){jr.hp=H.hp;jr.oil=H.oil;jr.gz=H.gz;jr.i++;return begin(jr.i)}const n=BO.findIndex((x,i)=>!save.k.includes(i));begin(n<0?(bi0+1)%BO.length:n)};
+function win(){if(ST&&!ST.won)return after();mode='over';const nw=!save.k.includes(bi0);coin((170+bi0*22)*[1,1.4,2][save.d]*(nw?2:1));if(nw){save.k.push(bi0);keep();light()}const n0=()=>{if(ST)return chap(ST.i+1);if(jr){jr.hp=H.hp;jr.oil=H.oil;jr.gz=H.gz;jr.i++;return begin(jr.i)}const n=BO.findIndex((x,i)=>!save.k.includes(i));begin(n<0?(bi0+1)%BO.length:n)};const nx=()=>adGate(n0);
  if(jr&&jr.i==BO.length-1){coin(1500);save.j=BO.length;jr=null;show('여덟 수호자를 모두 잠재웠다','한 번도 쓰러지지 않고 여정을 끝냈습니다. 진짜 달빛의 전사예요!',[['처음 화면으로',menu],['상점에 가기',toShop]]);return}
  if(nw&&!jr&&!ST&&save.k.length==BO.length){show('사원의 종이 다시 울린다','여덟 수호자가 모두 잠들었습니다. 긴 달밤의 싸움이 끝났어요.',[['처음 화면으로',menu]]);return}
  if(nw)show('축복을 고르세요','하나만 가져갈 수 있고, 다음 싸움부터 계속 이어집니다.',[['날 선 달빛: 공격력 15% 증가','a'],['굳은 심지: 체력 25 증가','h'],['넉넉한 기름: 회복 한 번 추가','o']].map(([n,k])=>[n,()=>{save.u.push(k);keep();nx()}]));else if(jr)show(`${jr.i+1}번째 수호자를 잠재웠다`,`다음은 ${BO[jr.i+1].n}입니다. 체력을 조금 되찾고 이어서 싸웁니다.`,[['다음 수호자로',nx],['여기서 그만하기',()=>{save.j=Math.max(save.j,jr.i+1);menu()}]]);else show('다시 잠들었다',BO[bi0].n+'의 불을 또 한 번 껐습니다.',[[ST?ST.i==7?'이야기 마무리':'다음 장면으로':'다음 수호자로',nx],['상점에 가기',toShop],['처음 화면으로',menu]])}
@@ -1457,6 +1459,52 @@ menu();cp.set(7,2.5,2);qual();$('wait').hidden=true;window.__ok=1;requestAnimati
   const sdk = window.ONEstoreH5 || null;
   function noSdk(why) { console.info('ONE store SDK off:', why); }
   if (!sdk) { noSdk('sdk not loaded'); return; }
+
+  /* ---------- 원스토어 전면(Interstitial) 광고 ---------- */
+  const AD_PLACEMENT_ID = 'xJ7T4-9XLC-A4K4-N5G8'; /* 원스토어 개발자센터에서 발급된 제로블레이드 상용 전면 광고 ID */
+  const AD_COOLDOWN_MS = 90000;    /* 광고 사이 최소 간격 90초 */
+  const AD_FIRST_DELAY_MS = 60000; /* 페이지를 연 뒤 최소 60초가 지나야 첫 광고 (첫 판 직후 바로 차단하지 않음) */
+  const AD_WATCHDOG_MS = 45000;    /* 광고 결과가 45초 안에 오지 않으면 게임 진행 재개 (폴백) */
+  const adSessionStart = Date.now();
+  let adsReady = false;
+  let adLastAt = 0;
+  let adShowing = false;
+  function adLog() { try { console.info.apply(console, ['[ONE store ad]'].concat([].slice.call(arguments))); } catch (e) {} }
+
+  /* 게임 코드가 "광고를 보여 준 뒤 이어 갈 동작(done)"을 넘겨준다.
+     광고를 띄웠으면 true (완료·실패·시간초과 뒤 반드시 done 호출), 띄우지 않았으면 false (게임이 그대로 진행). */
+  window.__zbShowAd = function (done) {
+    if (typeof done !== 'function') return false;
+    if (adShowing) return false;
+    if (!adsReady || !sdk.ads || typeof sdk.ads.showInterstitialAsync !== 'function') return false;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+    const now = Date.now();
+    if (now - adSessionStart < AD_FIRST_DELAY_MS) return false;
+    if (adLastAt && now - adLastAt < AD_COOLDOWN_MS) return false;
+    adShowing = true;
+    adLastAt = now;
+    let settled = false;
+    let timer = null;
+    function finish(tag, res) {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      adShowing = false;
+      adLog(tag, res && res.status, res && res.reason);
+      try { if (adsReady) sdk.ads.loadInterstitial({ placementId: AD_PLACEMENT_ID }); } catch (e) {}
+      try { done(); } catch (e) { console.error('ONE store ad: continue handler failed', e); }
+    }
+    try {
+      timer = setTimeout(function () { finish('watchdog'); }, AD_WATCHDOG_MS);
+      Promise.resolve(sdk.ads.showInterstitialAsync({ placementId: AD_PLACEMENT_ID }))
+        .then(function (res) { finish('result', res); })
+        .catch(function (e) { finish('error', e); });
+    } catch (e) {
+      finish('throw', e);
+    }
+    return true;
+  };
+
   sdk.on('pause', function () {
     try { window.__hold = true; } catch (e) {}
   });
@@ -1472,6 +1520,15 @@ menu();cp.set(7,2.5,2);qual();$('wait').hidden=true;window.__ok=1;requestAnimati
   sdk.initializeAsync().then(function (info) {
     if (info && info.err) { noSdk(info.err); return; }
     try { sdk.setLoadingProgress(100); } catch (e) {}
+    try {
+      if (sdk.ads && sdk.ads.isSupported('interstitial')) {
+        adsReady = true;
+        try { sdk.ads.loadInterstitial({ placementId: AD_PLACEMENT_ID }); } catch (e) {}
+        adLog('interstitial ready (preloaded)');
+      } else {
+        adLog('interstitial not supported on this app version');
+      }
+    } catch (e) { adLog('ads support check failed', e && e.reason); }
     return sdk.startGameAsync();
   }).catch(function (e) {
     console.error('ONE store SDK boot failed', e && e.reason, e && e.message);
