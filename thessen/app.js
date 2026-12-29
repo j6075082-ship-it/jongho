@@ -13,7 +13,6 @@
     const navItems = [
       { id: 'home', href: 'index.html', label: '홈' },
       { id: 'ebooks', href: 'ebooks.html', label: '전자책' },
-      { id: 'games', href: 'games.html', label: '게임' },
       { id: 'about', href: 'about.html', label: '소개' },
       { id: 'news', href: 'news.html', label: '소식·업데이트' },
       { id: 'contact', href: 'contact.html', label: '문의' }
@@ -31,7 +30,7 @@
         '  <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>' +
         '  <nav class="gnb" id="gnb">' +
         navItems.map(function (n) {
-          return '<a href="' + n.href + '"' + (n.id === page ? ' class="active"' : '') + '>' + n.label + '</a>';
+          return '<a href="' + n.href + '"' + (n.id === page || (page === 'banners' && n.id === 'home') ? ' class="active"' : '') + '>' + n.label + '</a>';
         }).join('') +
         '  </nav>' +
         '</div>';
@@ -80,6 +79,13 @@
       '</div>';
   }
 
+  function miniThumbHTML(book) {
+    if (book.cover) {
+      return '<img src="' + esc(book.cover) + '" alt="">';
+    }
+    return '<span class="hero-mini-thumb" style="background:linear-gradient(155deg,' + esc(book.coverBg) + ',#141A18);">쎈</span>';
+  }
+
   function bookCardHTML(book) {
     const badgeCls = book.platform === '크몽' ? 'badge-kmong' : 'badge-groble';
     return '<article class="book-card" data-book-id="' + esc(book.id) + '">' +
@@ -93,28 +99,6 @@
       '  <p class="book-desc">' + esc(book.description) + '</p>' +
       '  <div class="card-actions">' +
       '    <a class="btn btn-primary btn-sm" style="flex:1;" href="' + esc(book.url) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">' + esc(book.platform) + '에서 보기</a>' +
-      '  </div>' +
-      '</div>' +
-      '</article>';
-  }
-
-  function gameCardHTML(game) {
-    return '<article class="game-card">' +
-      '<div class="game-banner" data-game-slug="' + esc(game.slug) + '">' +
-      '  <img src="' + esc(game.graphic) + '" alt="' + esc(game.title) + ' 배너" loading="lazy">' +
-      '</div>' +
-      '<div class="game-body">' +
-      '  <div class="game-head">' +
-      '    <img class="game-icon" src="' + esc(game.icon) + '" alt="' + esc(game.title) + ' 아이콘" loading="lazy">' +
-      '    <div>' +
-      '      <h3 class="game-title">' + esc(game.title) + '</h3>' +
-      '      <div class="game-sub">' + esc(game.category) + ' · ' + esc(game.ageRating) + '</div>' +
-      '    </div>' +
-      '  </div>' +
-      '  <p class="game-desc">' + esc(game.oneLiner) + '</p>' +
-      '  <div class="card-actions">' +
-      '    <button type="button" class="btn btn-outline btn-sm" data-game-slug="' + esc(game.slug) + '">상세·화면</button>' +
-      '    <a class="btn btn-primary btn-sm" style="flex:1;" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener noreferrer">바로 플레이 ▶</a>' +
       '  </div>' +
       '</div>' +
       '</article>';
@@ -152,7 +136,7 @@
       '<div class="modal-grid">' +
       '  <div class="book-cover-wrap" style="border-radius:14px;border:1px solid var(--border);">' + coverHTML(book) + '</div>' +
       '  <div>' +
-      '    <div class="meta-row" style="justify-content:flex-start;">' +
+      '    <div class="meta-row" style="justify-content:flex-start;gap:6px;">' +
       '      <span class="badge ' + badgeCls + '">' + esc(book.platform) + '</span>' +
       '      <span class="badge badge-green">' + esc(book.category) + '</span>' +
       '      <span class="fmt">' + esc(book.format) + '</span>' +
@@ -164,39 +148,8 @@
     bd.classList.add('open');
   }
 
-  function openGameModal(slug) {
-    const g = DATA.games.find(function (x) { return x.slug === slug; });
-    if (!g) return;
-    const bd = ensureModal();
-    document.getElementById('modal-title').textContent = g.title;
-    const shots = (g.screenshots || []).map(function (s) {
-      return '<img src="' + esc(s) + '" alt="' + esc(g.title) + ' 스크린샷">';
-    }).join('');
-    document.getElementById('modal-body').innerHTML =
-      '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">' +
-      '  <img class="game-icon" style="width:64px;height:64px;" src="' + esc(g.icon) + '" alt="">' +
-      '  <div>' +
-      '    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
-      '      <span class="badge badge-green">' + esc(g.category) + '</span>' +
-      '      <span class="badge badge-gold">' + esc(g.ageRating) + '</span>' +
-      '      <span class="fmt">원스토어 PID ' + esc(g.pid) + '</span>' +
-      '    </div>' +
-      '    <div style="font-size:0.9rem;color:var(--ink-2);">판매자: ' + esc(g.seller) + ' · 업데이트: ' + esc(g.updatedAt) + '</div>' +
-      '  </div>' +
-      '</div>' +
-      '<p class="modal-pre">' + esc(g.description) + '</p>' +
-      '<div style="margin-top:18px;"><a class="btn btn-primary" href="' + esc(g.playUrl) + '" target="_blank" rel="noopener noreferrer">지금 바로 플레이 ▶</a></div>' +
-      (shots ? '<div class="shot-grid">' + shots + '</div>' : '');
-    bd.classList.add('open');
-  }
-
   function bindCardClicks() {
     document.addEventListener('click', function (e) {
-      const gameTrigger = e.target.closest('[data-game-slug]');
-      if (gameTrigger) {
-        openGameModal(gameTrigger.getAttribute('data-game-slug'));
-        return;
-      }
       const bookCard = e.target.closest('[data-book-id]');
       if (bookCard) {
         openBookModal(bookCard.getAttribute('data-book-id'));
@@ -204,12 +157,22 @@
     });
   }
 
+  function initCounts() {
+    document.querySelectorAll('[data-ebook-total]').forEach(function (el) {
+      el.textContent = DATA.ebooks.length + '권';
+    });
+  }
+
   function initHome() {
     const ebCount = document.getElementById('stat-ebooks');
-    const gmCount = document.getElementById('stat-games');
+    const pfCount = document.getElementById('stat-platforms');
     const chCount = document.getElementById('stat-channels');
     if (ebCount) ebCount.textContent = DATA.ebooks.length + '권';
-    if (gmCount) gmCount.textContent = DATA.games.length + '종';
+    if (pfCount) {
+      const platforms = [];
+      DATA.ebooks.forEach(function (b) { if (platforms.indexOf(b.platform) === -1) platforms.push(b.platform); });
+      pfCount.textContent = platforms.length + '곳';
+    }
     if (chCount) chCount.textContent = DATA.brand.channels.length + '개';
 
     const ebGrid = document.getElementById('home-ebooks');
@@ -217,17 +180,13 @@
       const feat = DATA.ebooks.filter(function (b) { return b.featured; }).slice(0, 4);
       ebGrid.innerHTML = feat.map(bookCardHTML).join('');
     }
-    const gmGrid = document.getElementById('home-games');
-    if (gmGrid) {
-      const featG = DATA.games.filter(function (g) { return g.featured; }).slice(0, 3);
-      gmGrid.innerHTML = featG.map(gameCardHTML).join('');
-    }
-    const mini = document.getElementById('hero-mini-games');
+    const mini = document.getElementById('hero-mini-books');
     if (mini) {
-      mini.innerHTML = DATA.games.slice(0, 3).map(function (g) {
-        return '<a class="hero-mini-item" href="' + esc(g.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
-          '<img src="' + esc(g.icon) + '" alt="">' +
-          '<div><strong>' + esc(g.title) + '</strong><span>' + esc(g.category) + ' · 바로 플레이 ↗</span></div>' +
+      const picks = DATA.ebooks.filter(function (b) { return b.featured; }).slice(0, 3);
+      mini.innerHTML = picks.map(function (b) {
+        return '<a class="hero-mini-item" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' +
+          miniThumbHTML(b) +
+          '<div><strong>' + esc(b.title) + '</strong><span>' + esc(b.platform) + ' · ' + esc(b.format) + ' ↗</span></div>' +
           '</a>';
       }).join('');
     }
@@ -272,31 +231,6 @@
     render();
   }
 
-  function initGamesPage() {
-    const grid = document.getElementById('games-grid');
-    if (!grid) return;
-    const chips = Array.from(document.querySelectorAll('[data-game-filter]'));
-    const countEl = document.getElementById('game-count');
-    let filter = 'all';
-
-    function render() {
-      const list = DATA.games.filter(function (g) {
-        return filter === 'all' || g.category === filter;
-      });
-      if (countEl) countEl.textContent = '총 ' + list.length + '종';
-      grid.innerHTML = list.map(gameCardHTML).join('');
-    }
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        chips.forEach(function (x) { x.classList.remove('active'); });
-        c.classList.add('active');
-        filter = c.getAttribute('data-game-filter');
-        render();
-      });
-    });
-    render();
-  }
-
   function channelCardHTML(c) {
     return '<div class="channel-card">' +
       '<div>' +
@@ -309,7 +243,7 @@
   }
 
   function newsItemHTML(n) {
-    const cls = n.category === '게임' ? 'badge-green' : (n.category === '전자책' ? 'badge-kmong' : 'badge-gold');
+    const cls = n.category === '전자책' ? 'badge-kmong' : 'badge-gold';
     return '<article class="news-item">' +
       '<div class="news-date">' + esc(n.date) + '</div>' +
       '<div>' +
@@ -339,9 +273,9 @@
   }
 
   renderHeaderFooter();
+  initCounts();
   bindCardClicks();
   initHome();
   initEbooksPage();
-  initGamesPage();
   initAboutNewsContact();
 })();

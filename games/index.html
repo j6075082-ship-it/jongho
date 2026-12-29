@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>더쎈기획 게임즈 — 무료 웹게임 7종</title>
+  <meta name="description" content="원스토어에 정식 출시된 더쎈기획의 AI 웹게임 7종. 설치 없이 스마트폰과 PC에서 무료로 바로 플레이하세요. 전체이용가(IARC 3+).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    section[id] { scroll-margin-top: 82px; }
+    .game-banner-strip { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(14, 28, 48, 0.12); }
+    .game-banner-strip img { display: block; width: 100%; height: auto; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 980px) { .guide-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="games" id="top">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">더쎈기획 게임즈 · 무료 웹게임</div>
+          <h1>설치 없이 스마트폰·PC에서<br>바로 즐기는 웹게임 7종</h1>
+          <p class="lead">원스토어 검증을 통과하고 정식 출시된 전체이용가(IARC 3+) 웹게임입니다. 모든 게임은 무료이며 설치 없이 브라우저에서 바로 실행됩니다.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#games">게임 7종 바로 보기</a>
+            <a class="btn btn-outline" href="https://j6075082-ship-it.github.io/jongho/" target="_blank" rel="noopener noreferrer">제로블레이드 플레이 ▶</a>
+          </div>
+        </div>
+        <div class="hero-stats-card">
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="stat-games">7종</div>
+              <div class="stat-label">정식 출시 게임</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">전체이용가 IARC</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">무료</div>
+              <div class="stat-label">설치 없이 플레이</div>
+            </div>
+          </div>
+          <div class="hero-mini-list" id="hero-mini-games"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:28px;padding-bottom:12px;">
+      <div class="container">
+        <a class="game-banner-strip" href="#games">
+          <img src="assets/banners/banner_2_games.png" alt="원스토어 정식 출시 무료 웹게임 7종 바로 플레이">
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>게임 쇼케이스</h2>
+            <p>원스토어 검증을 통과하고 정식 출시된 웹게임 7종입니다. 설치 없이 스마트폰과 PC에서 바로 실행됩니다.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="chip-group">
+            <button type="button" class="chip active" data-game-filter="all">전체</button>
+            <button type="button" class="chip" data-game-filter="액션">액션</button>
+            <button type="button" class="chip" data-game-filter="캐주얼">캐주얼</button>
+            <button type="button" class="chip" data-game-filter="보드">보드</button>
+          </div>
+          <div id="game-count" style="font-size:0.9rem;color:var(--ink-2);font-weight:700;">총 7종</div>
+        </div>
+        <div class="game-grid" id="games-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>이용 안내</h2>
+            <p>더쎈기획 게임즈의 모든 게임은 바로 플레이할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01 · FREE PLAY</div>
+            <h3>설치 없이 무료</h3>
+            <p>앱 설치나 회원가입 없이 버튼 한 번으로 브라우저에서 바로 시작합니다. 스마트폰 터치와 PC 키보드·마우스를 모두 지원합니다.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02 · ALL AGES</div>
+            <h3>전체이용가 (IARC 3+)</h3>
+            <p>모든 게임은 IARC 전체이용가(3+) 등급으로, 어린이부터 어르신까지 부담 없이 즐길 수 있습니다.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03 · ONESTORE</div>
+            <h3>원스토어 정식 출시</h3>
+            <p>7종 모두 원스토어 검증을 통과해 정식 출시된 게임입니다. 아래 '바로 플레이' 버튼으로 즉시 실행하실 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data/games-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

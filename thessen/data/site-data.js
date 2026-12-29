@@ -1,10 +1,10 @@
 window.THESSEN_DATA = {
   "brand": {
     "name": "더쎈기획",
-    "tagline": "실전 전자책 · AI 웹게임 · 콘텐츠 스튜디오",
+    "tagline": "실전 전자책 · 콘텐츠 스튜디오",
     "owner": "주종호",
     "email": "j6075082@gmail.com",
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-29",
     "channels": [
       {
         "name": "한국에반함",
@@ -32,7 +32,7 @@ window.THESSEN_DATA = {
       "cover": "",
       "coverBg": "#1F3A3D",
       "coverAccent": "#E8B968",
-      "featured": true
+      "featured": false
     },
     {
       "id": "book-02",
@@ -188,7 +188,7 @@ window.THESSEN_DATA = {
       "cover": "",
       "coverBg": "#4A3538",
       "coverAccent": "#F0C9B8",
-      "featured": true
+      "featured": false
     },
     {
       "id": "book-14",
@@ -228,210 +228,91 @@ window.THESSEN_DATA = {
       "coverBg": "#1F4E3D",
       "coverAccent": "#C9A96E",
       "featured": false
-    }
-  ],
-  "games": [
+    },
     {
-      "slug": "zero-blade",
-      "title": "제로블레이드",
-      "pid": "0001016006",
-      "category": "액션",
-      "oneLiner": "여덟 괴물과 겨루는 3D 판타지 액션",
-      "description": "사라진 등불 할머니를 찾아, 부서진 달의 심장 여덟 조각을 모으는 3D 액션 게임입니다.\n\n■ 여덟 장의 이야기\n장터, 안개 낀 대나무숲, 바닷속 궁전, 눈 덮인 산 등 장마다 배경과 적이 바뀝니다.\n\n■ 싸우다 변신하는 적\n체력이 반쯤 남으면 전혀 다른 모습으로 변신해 새로운 기술을 씁니다.\n\n■ 세 명의 주인공과 짝꿍\n그림자 검객 이안, 거북 로봇 현무, 유성 영웅 하랑이 짝꿍과 함께 싸웁니다.\n\n■ 누구나 쉽게\n간단한 버튼과 자동 싸움, 세 가지 난이도가 있습니다. 설치 없이 바로 즐기세요.",
-      "keywords": [
-        "3D",
-        "보스전",
-        "액션",
-        "자동전투",
-        "판타지"
-      ],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-25",
-      "playUrl": "https://j6075082-ship-it.github.io/jongho/",
-      "icon": "assets/games/zero-blade/icon_512.png",
-      "graphic": "assets/games/zero-blade/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/zero-blade/screen_1.jpg",
-        "assets/games/zero-blade/screen_2.jpg",
-        "assets/games/zero-blade/screen_3.jpg",
-        "assets/games/zero-blade/screen_4.jpg"
-      ],
+      "id": "book-17",
+      "title": "기획자 포트폴리오 경력기술서 취업 이직 템플릿 80쪽",
+      "category": "온라인 부업·마케팅",
+      "platform": "크몽",
+      "format": "PDF · 80쪽",
+      "url": "https://kmong.com/gig/961111",
+      "description": "기획 직무로 취업·이직을 준비하는 분이 한 줄 소개부터 대표 프로젝트·경력기술서·직무 맞춤·면접까지 5단계로 정리하게 해 주는 책. 슬라이드 템플릿 20종·프롬프트 30개 포함.",
+      "cover": "assets/ebooks/book_17.webp",
+      "coverBg": "#123832",
+      "coverAccent": "#4FD1B5",
       "featured": true
     },
     {
-      "slug": "arrow-escape",
-      "title": "화살표 쏙쏙 - 한 손 퍼즐",
-      "pid": "0001015977",
-      "category": "보드",
-      "oneLiner": "가리키는 방향으로 탭! 길이 열린 화살표부터 쏙쏙 빼내는 한 손 두뇌 퍼즐",
-      "description": "가리키는 방향으로 탭! 길이 열린 화살표부터 쏙쏙 빼내는 한 손 두뇌 퍼즐",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-25",
-      "playUrl": "https://arrow-escape-joo.netlify.app/",
-      "icon": "assets/games/arrow-escape/icon_512.png",
-      "graphic": "assets/games/arrow-escape/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/arrow-escape/screen_1.jpg",
-        "assets/games/arrow-escape/screen_2.jpg",
-        "assets/games/arrow-escape/screen_3.jpg"
-      ],
-      "featured": true
-    },
-    {
-      "slug": "star-blade",
-      "title": "스타 블레이드: 은하 반격",
-      "pid": "0001015812",
-      "category": "캐주얼",
-      "oneLiner": "전투기를 좌우로 움직여 적 편대를 격추! 빛의 검으로 레이저를 되돌려 쏘는 한 손 우주 슈팅 게임",
-      "description": "전투기를 좌우로 움직여 적 편대를 격추! 빛의 검으로 레이저를 되돌려 쏘는 한 손 우주 슈팅 게임",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Gemini"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-25",
-      "playUrl": "https://star-blade-joo.netlify.app/",
-      "icon": "assets/games/star-blade/icon_512.png",
-      "graphic": "assets/games/star-blade/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/star-blade/screen_1.jpg",
-        "assets/games/star-blade/screen_2.jpg",
-        "assets/games/star-blade/screen_3.jpg"
-      ],
-      "featured": true
-    },
-    {
-      "slug": "galaxy-guardian",
-      "title": "은하계 수비대: 빛의 방패",
-      "pid": "0001015643",
-      "category": "액션",
-      "oneLiner": "소행성과 정찰 드론을 펄스 빔으로 막고, 위험할 땐 광자 방패를 켜세요!",
-      "description": "소행성과 정찰 드론을 펄스 빔으로 막고, 위험할 땐 광자 방패를 켜세요!",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "더쎈기획(대표주종호)",
-      "updatedAt": "2026-12-25",
-      "playUrl": "https://subtle-scone-8fc6b0.netlify.app/",
-      "icon": "assets/games/galaxy-guardian/icon_512.png",
-      "graphic": "assets/games/galaxy-guardian/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/galaxy-guardian/screen_1.jpg",
-        "assets/games/galaxy-guardian/screen_2.jpg",
-        "assets/games/galaxy-guardian/screen_3.jpg"
-      ],
-      "featured": true
-    },
-    {
-      "slug": "easy-gomoku",
-      "title": "쉬운오목",
-      "pid": "0001015601",
-      "category": "캐주얼",
-      "oneLiner": "컴퓨터와 한 판, 돌 다섯 개를 먼저 이으면 이기는 쉬운 오목",
-      "description": "컴퓨터와 한 판, 돌 다섯 개를 먼저 이으면 이기는 쉬운 오목",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-23",
-      "playUrl": "https://melodic-pie-4fc859.netlify.app/",
-      "icon": "assets/games/easy-gomoku/icon_512.png",
-      "graphic": "assets/games/easy-gomoku/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/easy-gomoku/screen_1.png",
-        "assets/games/easy-gomoku/screen_2.png",
-        "assets/games/easy-gomoku/screen_3.png"
-      ],
+      "id": "book-18",
+      "title": "AI에게 일을 맡겼더니 나는 투명인간이 되었다",
+      "category": "자기계발",
+      "platform": "크몽",
+      "format": "PDF · 200쪽",
+      "url": "https://kmong.com/gig/971561",
+      "description": "AI에게 일은 맡기고 생각은 내가 챙기는 법. 하루 5분, 미션 40개와 30일 실천표로 바쁜 일상 속 '나'를 되찾게 해 주는 200쪽 자기계발서.",
+      "cover": "assets/ebooks/book_18.webp",
+      "coverBg": "#1E2F5A",
+      "coverAccent": "#F2B566",
       "featured": false
     },
     {
-      "slug": "fruit-match",
-      "title": "과일 짝맞추기",
-      "pid": "0001015452",
-      "category": "캐주얼",
-      "oneLiner": "큰 카드·큰 글씨로 편하게! 시간 제한 없이 천천히 즐기는 과일 짝맞추기 기억력 게임",
-      "description": "큰 카드·큰 글씨로 편하게! 시간 제한 없이 천천히 즐기는 과일 짝맞추기 기억력 게임",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-23",
-      "playUrl": "https://sparkling-medovik-31ab68.netlify.app/",
-      "icon": "assets/games/fruit-match/icon_512.png",
-      "graphic": "assets/games/fruit-match/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/fruit-match/screen_1.png",
-        "assets/games/fruit-match/screen_2.png",
-        "assets/games/fruit-match/screen_3.png",
-        "assets/games/fruit-match/screen_4.png"
-      ],
+      "id": "book-19",
+      "title": "욱하는 성격 조급함 다스리는 인생 속도 수업 전자책",
+      "category": "자기계발",
+      "platform": "크몽",
+      "format": "PDF · 129쪽",
+      "url": "https://kmong.com/gig/983368",
+      "description": "멈숨보걸 4박자와 무덤 질문으로 조급함에 브레이크를 거는 129쪽 인생 속도 수업. 상황별 처방전 30·21일 속도 조절 훈련·워크북 부록 10종 수록.",
+      "cover": "assets/ebooks/book_19.webp",
+      "coverBg": "#2C5446",
+      "coverAccent": "#D8A85C",
+      "featured": true
+    },
+    {
+      "id": "book-20",
+      "title": "[2027 반값여행 대비] 왕초보 작전노트",
+      "category": "생활·실용",
+      "platform": "그로블",
+      "format": "PDF · 98쪽",
+      "url": "https://www.groble.im/products/BLEdKG",
+      "description": "여행비 50%를 지역사랑상품권으로 돌려받는 반값여행을 처음 준비하는 분이 지역 고르기부터 사전 신청·영수증·정산·상품권 사용까지 순서대로 따라 하게 해 주는 체크북.",
+      "cover": "",
+      "coverBg": "#0F5E52",
+      "coverAccent": "#F08A3C",
       "featured": false
     },
     {
-      "slug": "number-game",
-      "title": "숫자 맞추기 게임",
-      "pid": "0001015448",
-      "category": "캐주얼",
-      "oneLiner": "숫자를 맞히며 두뇌를 깨우는 쉽고 재미있는 퍼즐 게임",
-      "description": "숫자를 맞히며 두뇌를 깨우는 쉽고 재미있는 퍼즐 게임",
-      "keywords": [],
-      "ageRating": "전체이용가 (IARC 3+)",
-      "aiTools": [
-        "Claude"
-      ],
-      "seller": "j6075082@gmail.com",
-      "updatedAt": "2026-12-23",
-      "playUrl": "https://lively-kleicha-6ed9ca.netlify.app/",
-      "icon": "assets/games/number-game/icon_512.png",
-      "graphic": "assets/games/number-game/graphic_1024x578.png",
-      "screenshots": [
-        "assets/games/number-game/screen_1.png",
-        "assets/games/number-game/screen_2.png",
-        "assets/games/number-game/screen_3.png"
-      ],
+      "id": "book-21",
+      "title": "월급은 그대로인데 통장이 숨 쉬기 시작했다",
+      "category": "생활·실용",
+      "platform": "그로블",
+      "format": "PDF · 99쪽",
+      "url": "https://www.groble.im/products/JWTJkR",
+      "description": "가계부를 매일 쓰지 않아도 통장 4개와 주 1회 10분 점검으로 돈의 흐름을 보이게 만드는 새해 돈 관리 리셋 30일 실천서.",
+      "cover": "",
+      "coverBg": "#1F5A45",
+      "coverAccent": "#F2B85C",
       "featured": false
     }
   ],
   "news": [
     {
-      "date": "2026.12.26",
-      "category": "공지",
-      "title": "더쎈기획 공식 멀티페이지 홈페이지 오픈",
-      "summary": "전자책 16권과 원스토어 정식 출시 웹게임 7종, 공식 유튜브 채널을 한곳에서 볼 수 있는 통합 홈페이지를 열었습니다."
+      "date": "2026.12.29",
+      "category": "전자책",
+      "title": "크몽 신간 3권 승인·판매 시작, 전자책 21권으로 확대",
+      "summary": "『욱하는 성격 조급함 다스리는 인생 속도 수업』·『AI에게 일을 맡겼더니 나는 투명인간이 되었다』·『기획자 포트폴리오 경력기술서 템플릿』이 크몽 승인을 받아 판매를 시작했습니다. 그로블 신간 2권을 더해 전자책 서가가 21권으로 늘었습니다."
     },
     {
-      "date": "2026.12.25",
-      "category": "게임",
-      "title": "3D 판타지 액션 『제로블레이드』 원스토어 정식 출시",
-      "summary": "여덟 괴물과 겨루는 3D 판타지 액션 웹게임 『제로블레이드』가 원스토어 전체이용가(IARC 3+) 검증을 통과하고 판매중 상태로 전환되었습니다."
+      "date": "2026.12.26",
+      "category": "공지",
+      "title": "더쎈기획 전자책 전용 공식 홈페이지 오픈",
+      "summary": "더쎈기획의 실전 전자책 21권과 공식 유튜브 채널을 한곳에서 볼 수 있는 전자책 전용 홈페이지를 열었습니다."
     },
     {
       "date": "2026.12.24",
       "category": "전자책",
-      "title": "더쎈기획 전자책 16권 통합 쇼룸 정리 완료",
-      "summary": "온라인 부업·마케팅 12권과 자기계발 4권, 총 16권의 크몽·그로블 정식 구매 링크를 한곳에 정리했습니다."
-    },
-    {
-      "date": "2026.12.23",
-      "category": "게임",
-      "title": "『쉬운오목』·『과일 짝맞추기』·『숫자 맞추기 게임』 원스토어 판매중",
-      "summary": "설치 없이 스마트폰에서 바로 즐길 수 있는 캐주얼·두뇌 퍼즐 웹게임 3종이 원스토어 정식 출시되었습니다."
+      "title": "더쎈기획 전자책 서가 정리",
+      "summary": "온라인 부업·마케팅, 자기계발, 생활·실용 전자책의 크몽·그로블 정식 구매 링크를 한곳에 정리했습니다."
     }
   ]
 };
