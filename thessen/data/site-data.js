@@ -4,7 +4,7 @@ window.THESSEN_DATA = {
     "tagline": "실전 전자책 · 콘텐츠 스튜디오",
     "owner": "주종호",
     "email": "j6075082@gmail.com",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "channels": [
       {
         "name": "한국에반함",
@@ -21,6 +21,32 @@ window.THESSEN_DATA = {
     ]
   },
   "ebooks": [
+    {
+      "id": "book-14",
+      "title": "내 안의 잠재의식을 코딩하라",
+      "category": "자기계발",
+      "platform": "크몽",
+      "format": "PDF · 77쪽",
+      "url": "https://kmong.com/gig/913272",
+      "description": "같은 생각과 습관에서 벗어나고 싶은 사람 이 프롬프트 쓰듯 잠재의식을 다시 코딩하고 30일 챌린지로 실행하게 해 주는 책.",
+      "cover": "",
+      "coverBg": "#1E2A3A",
+      "coverAccent": "#89B4D8",
+      "featured": true
+    },
+    {
+      "id": "book-22",
+      "title": "엄지척! 상세페이지 템플릿 50개와 프롬프트 10개",
+      "category": "온라인 부업·마케팅",
+      "platform": "크몽",
+      "format": "PDF 전자책",
+      "url": "https://kmong.com/gig/987900",
+      "description": "상세페이지 첫 줄에서 막힌 5060 판매자를 위해 노란 빈칸만 채우면 끝나는 상세페이지 템플릿 50개와 AI 프롬프트 10개, 80쪽.",
+      "cover": "",
+      "coverBg": "#1B3B7A",
+      "coverAccent": "#FFD23F",
+      "featured": true
+    },
     {
       "id": "book-01",
       "title": "컴맹도 따라하는 스마트폰 유튜브 쇼츠 완전정복",
@@ -188,19 +214,6 @@ window.THESSEN_DATA = {
       "cover": "",
       "coverBg": "#4A3538",
       "coverAccent": "#F0C9B8",
-      "featured": false
-    },
-    {
-      "id": "book-14",
-      "title": "내 안의 잠재의식을 코딩하라",
-      "category": "자기계발",
-      "platform": "크몽",
-      "format": "PDF · 77쪽",
-      "url": "https://kmong.com/gig/913272",
-      "description": "같은 생각과 습관에서 벗어나고 싶은 사람 이 프롬프트 쓰듯 잠재의식을 다시 코딩하고 30일 챌린지로 실행하게 해 주는 책.",
-      "cover": "",
-      "coverBg": "#1E2A3A",
-      "coverAccent": "#89B4D8",
       "featured": false
     },
     {
